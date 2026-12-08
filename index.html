@@ -3,15 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guitar World – Tabulatury, riffy i poradnik gitarowy</title>
-<meta name="description" content="Poznaj Guitar World – znajdź tabulatury gitarowe, popularne riffy rockowe i metalowe, skorzystaj z darmowego stroika online i poznaj podstawy gry na gitarze.">
+<title>Guitar World – Tabulatury gitarowe, riffy i poradnik</title>
+<meta name="description" content="Guitar World to strona dla gitarzystów: tabulatury gitarowe, riffy rockowe i metalowe, akordy, poradniki oraz darmowy stroik i metronom online.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ulcikpopit-a11y.github.io/GUITAR-WORLD/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guitar World – Tabulatury i riffy gitarowe">
-<meta property="og:description" content="Tabulatury, riffy rockowe i metalowe, stroik gitarowy online oraz poradnik dla początkujących.">
+<meta property="og:site_name" content="Guitar World">
+<meta property="og:title" content="Guitar World – Tabulatury gitarowe, riffy i poradnik">
+<meta property="og:description" content="Tabulatury gitarowe, riffy rockowe i metalowe, akordy, poradniki oraz darmowe narzędzia dla gitarzystów.">
 <meta property="og:url" content="https://ulcikpopit-a11y.github.io/GUITAR-WORLD/">
 <meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Guitar World – Tabulatury gitarowe i riffy">
+<meta name="twitter:description" content="Tabulatury, riffy rockowe i metalowe, akordy oraz darmowe narzędzia dla gitarzystów.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Guitar World",
+  "alternateName": "Guitar World – Tabulatury gitarowe i riffy",
+  "url": "https://ulcikpopit-a11y.github.io/GUITAR-WORLD/",
+  "inLanguage": "pl"
+}
+</script>
 
 <style>
 * { box-sizing: border-box; }
@@ -1636,12 +1651,29 @@ body > section:hover {
   .tool-panel { padding: 10px; }
 }
 
+
+/* ===== NEONOWY TRYB: aktywowany gwiazdką ===== */
+.guitar-star { pointer-events: auto; cursor: pointer; z-index: 9999; user-select: none; }
+.guitar-star:focus-visible { outline: 3px solid white; outline-offset: 6px; border-radius: 12px; }
+body.neon-mode { background: #050008 !important; background-attachment: fixed !important; }
+body.neon-mode header { background: linear-gradient(135deg,#160021,#08000e 65%,#26002e); border-bottom: 1px solid #e64cff; box-shadow: 0 0 35px #a600ff55; }
+body.neon-mode h1, body.neon-mode h2, body.neon-mode h3 { color: #f3c8ff; text-shadow: 0 0 7px #d000ff, 0 0 18px #9d00ff; }
+body.neon-mode nav { border-color: #d000ff; box-shadow: 0 0 22px #a000ff55; }
+body.neon-mode nav a:hover, body.neon-mode nav a:focus-visible { background: #590078; color: white; box-shadow: 0 0 12px #d000ff; }
+body.neon-mode > section, body.neon-mode .welcome, body.neon-mode .search-box, body.neon-mode .filter-box, body.neon-mode .difficulty-item, body.neon-mode .riff, body.neon-mode .chords-library, body.neon-mode .tuner-box, body.neon-mode .metronome-box, body.neon-mode .challenge-box, body.neon-mode .practice-timer-box, body.neon-mode .guitar-notebook-box, body.neon-mode .chord-training-box { border-color: #bd00ff !important; box-shadow: 0 0 0 1px #bd00ff33, 0 0 22px #9b00ff44, inset 0 0 18px #6d00aa22 !important; }
+body.neon-mode .about-button, body.neon-mode button, body.neon-mode .vibe-button { border-color: #df58ff; box-shadow: 0 0 12px #a900ff55; }
+body.neon-mode pre, body.neon-mode .chord-card, body.neon-mode .tool-panel, body.neon-mode .training-card, body.neon-mode .challenge-card, body.neon-mode .notebook-entry { border-color: #bc00ff !important; box-shadow: 0 0 16px #9c00ff33; }
+body.neon-mode .guitar-star { color: #ff66ff; text-shadow: 0 0 15px #f0f, 0 0 35px #a0f; }
+body.neon-mode footer { border-color: #d000ff; box-shadow: 0 -5px 25px #a000ff33; }
+@keyframes neonPulse { 0%,100% { box-shadow: 0 0 12px #b000ff44; } 50% { box-shadow: 0 0 28px #d000ff88; } }
+body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
+
 </style>
 </head>
 
 <body>
 
-<div class="guitar-star">★</div>
+<div class="guitar-star" role="button" tabindex="0" aria-label="Włącz lub wyłącz neonowy tryb" title="Kliknij, aby przełączyć neonowy tryb">★</div>
 
 <header>
   <div class="header-content">
@@ -2295,6 +2327,23 @@ E|-0----6-5--------------------
 <div class="corner-smoke"></div>
 
 <script>
+let neonModeOn = false;
+const neonStar = document.querySelector('.guitar-star');
+function toggleNeonMode() {
+  neonModeOn = !neonModeOn;
+  document.body.classList.toggle('neon-mode', neonModeOn);
+  if (neonStar) {
+    neonStar.setAttribute('aria-pressed', String(neonModeOn));
+    neonStar.title = neonModeOn ? 'Kliknij, aby wyłączyć neonowy tryb' : 'Kliknij, aby włączyć neonowy tryb';
+  }
+}
+if (neonStar) {
+  neonStar.addEventListener('click', toggleNeonMode);
+  neonStar.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleNeonMode(); }
+  });
+}
+
 let vibe = 0;
 
 function changeVibe() {
