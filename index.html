@@ -338,6 +338,20 @@ section img {
   height: auto;
 }
 
+.winter-songs-section {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 22px;
+  border: 2px solid #b00000;
+  border-radius: 14px;
+  background: rgba(25, 25, 25, .92);
+}
+.winter-songs-section > h3 {
+  color: #ff5555;
+  margin-top: 0;
+  letter-spacing: 1px;
+}
+
 .riff {
   max-width: 950px;
   margin: 35px auto;
@@ -1685,6 +1699,7 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
 <nav>
   <a href="#taby">TABULATURY</a>
+  <a href="#winter-songs-section">TYLKO W SEZONIE ZIMOWYM</a>
   <a href="#riffy">RIFFY</a>
   <a href="#jak-grac">JAK GRAĆ?</a>
   <a href="#akordy">AKORDY</a>
@@ -1728,6 +1743,17 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
   <h2> TABULATURY</h2>
   <p>Twoje miejsce do nauki utworów!</p>
 
+  <div class="winter-songs-section hidden" id="winter-songs-section">
+    <h3>TYLKO W SEZONIE ZIMOWYM</h3>
+    <div class="difficulty-item" data-levels="easy">
+      <h3>CICHA NOC</h3>
+      <p class="tuning">Strojenie klasyczne: E A D G B E</p>
+      <p class="difficulty easy">POZIOM TRUDNOŚCI: ŁATWY</p>
+      <p>Akordy i tekst – Cicha noc</p>
+      <img src="cichanoc.jpg" width="300" alt="Cicha noc – tekst i akordy na gitarę">
+    </div>
+  </div>
+
   <div class="difficulty-item" data-levels="easy">
     <h3> HAPPY BIRTHDAY </h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
@@ -1744,7 +1770,9 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
     <p class="difficulty easy">POZIOM TRUDNOŚCI: ŁATWY</p>
     <p>Tabulatura – Chivas – Death Note</p>
     <img src="deathnote.png" width="300" alt="Tabulatura Chivas – Death Note">
+    <p><strong>Wskazówka:</strong> ten utwór można również zagrać power chordami.</p>
   </div>
+
 
   <div class="difficulty-item" data-levels="easy medium">
     <h3> CHIVAS NOWYBATMAN</h3>
@@ -2382,6 +2410,10 @@ function searchSongs() {
   let foundSongs = 0;
 
   allSongs.forEach(song => {
+    // Poza sezonem zimowym nie pokazujemy Cichej nocy w wynikach wyszukiwania.
+    const winterSection = song.closest("#winter-songs-section");
+    if (winterSection && winterSection.classList.contains("hidden")) return;
+
     const titleElement = song.querySelector("h3");
     const tuningElement = song.querySelector(".tuning");
     const difficultyElement = song.querySelector(".difficulty");
@@ -2432,6 +2464,19 @@ searchInput.addEventListener("input", searchSongs);
 const filterButtons = document.querySelectorAll(".filter-button");
 const difficultyItems = document.querySelectorAll(".difficulty-item");
 const filterInfo = document.getElementById("filter-info");
+
+// Sekcja „Cicha noc” jest dostępna od 1 grudnia do 6 stycznia.
+const winterSongsSection = document.getElementById("winter-songs-section");
+if (winterSongsSection) {
+  const today = new Date();
+  const month = today.getMonth(); // 0 = styczeń, 11 = grudzień
+  const day = today.getDate();
+  const winterSeasonActive =
+    (month === 11 && day >= 1) ||
+    (month === 0 && day <= 6);
+
+  winterSongsSection.classList.toggle("hidden", !winterSeasonActive);
+}
 
 const filterMessages = {
   all: "Wyświetlasz wszystkie riffy i tabulatury.",
